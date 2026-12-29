@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Your Ticket | Railway Booking</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f7fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #172554;
+        }
+
+        .booking-container {
+            max-width: 650px;
+            margin: 50px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .booking-container h2 {
+            color: #172554;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .train-details {
+            background: #eff6ff;
+            padding: 22px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 4px solid #2563eb;
+        }
+
+        .train-details h5 {
+            color: #1e40af;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .train-details p {
+            margin-bottom: 10px;
+            color: #374151;
+        }
+
+        .form-label {
+            font-weight: 600;
+        }
+
+        .btn-book {
+            background: #2563eb;
+            color: white;
+            width: 100%;
+            padding: 12px;
+            font-weight: bold;
+            border: none;
+            border-radius: 7px;
+            margin-top: 15px;
+        }
+
+        .btn-book:hover {
+            background: #1d4ed8;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" th:href="@{/}">
+                Railway Booking
+            </a>
+
+            <a th:href="@{/trains/search}"
+               class="btn btn-outline-light">
+                Back to Search
+            </a>
+        </div>
+    </nav>
+
+    <!-- Booking Container -->
+    <div class="container">
+
+        <div class="booking-container">
+
+            <h2>Book Your Ticket</h2>
+
+            <p class="text-muted">
+                Review your selected train and enter the number of seats.
+            </p>
+
+            <!-- Error Message -->
+            <div th:if="${error}"
+                 class="alert alert-danger"
+                 th:text="${error}">
+            </div>
+
+            <!-- Selected Train Details -->
+            <div class="train-details" th:if="${schedule != null}">
+
+                <h5>Selected Train</h5>
+
+                <p>
+                    <strong>Train Name:</strong>
+                    <span th:text="${schedule.train.trainName}"></span>
+                </p>
+
+                <p>
+                    <strong>Train Number:</strong>
+                    <span th:text="${schedule.train.trainNumber}"></span>
+                </p>
+
+                <p>
+                    <strong>Route:</strong>
+                    <span th:text="${schedule.train.source + ' → ' + schedule.train.destination}"></span>
+                </p>
+
+                <p>
+                    <strong>Journey Date:</strong>
+                    <span th:text="${schedule.journeyDate}"></span>
+                </p>
+
+                <p>
+                    <strong>Available Seats:</strong>
+                    <span th:text="${schedule.availableSeats}"></span>
+                </p>
+
+                <p>
+                    <strong>Fare per Seat:</strong>
+                    ₹<span th:text="${schedule.train.fare}"></span>
+                </p>
+
+            </div>
+
+            <!-- Booking Form -->
+            <form th:if="${schedule != null}"
+                  th:action="@{/bookings/create}"
+                  method="post">
+
+                <input type="hidden"
+                       name="scheduleId"
+                       th:value="${schedule.id}">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Journey Date
+                    </label>
+
+                    <input type="date"
+                           class="form-control"
+                           th:value="${schedule.journeyDate}"
+                           readonly>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Number of Seats
+                    </label>
+
+                    <input type="number"
+                           name="numberOfSeats"
+                           class="form-control"
+                           min="1"
+                           th:max="${schedule.availableSeats}"
+                           value="1"
+                           required>
+
+                </div>
+
+                <button type="submit" class="btn-book">
+                    Confirm Booking
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

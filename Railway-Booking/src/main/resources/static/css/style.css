@@ -1,0 +1,174 @@
+
+/* ==============================
+   RAILWAY BOOKING - GLOBAL THEME
+================================ */
+
+:root {
+    --primary: #12345a;
+    --secondary: #2874a6;
+    --accent: #f4a62a;
+    --background: #f4f7fb;
+    --white: #ffffff;
+    --text: #263445;
+    --muted: #718096;
+    --border: #e3eaf2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+/* NAVBAR */
+
+.main-navbar {
+    background: var(--primary);
+    padding: 15px 0;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.12);
+}
+
+.brand-name {
+    color: var(--white);
+    font-size: 23px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.brand-name:hover {
+    color: var(--accent);
+}
+
+.nav-link-custom {
+    color: var(--white);
+    text-decoration: none;
+    margin-left: 24px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-link-custom:hover {
+    color: var(--accent);
+}
+
+/* BUTTONS */
+
+.btn-primary-custom {
+    background: var(--secondary);
+    color: var(--white);
+    border: none;
+    padding: 11px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary-custom:hover {
+    background: var(--primary);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.btn-accent {
+    background: var(--accent);
+    color: var(--primary);
+    border: none;
+    padding: 12px 26px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.btn-accent:hover {
+    background: #e99413;
+    color: var(--primary);
+}
+
+/* COMMON CARDS */
+
+.custom-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(18, 52, 90, 0.06);
+    transition: 0.3s;
+}
+
+.custom-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(18, 52, 90, 0.12);
+}
+
+/* PAGE HEADINGS */
+
+.page-heading {
+    color: var(--primary);
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.section-subtitle {
+    color: var(--muted);
+}
+
+/* FORMS */
+
+.form-control,
+.form-select {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 0.2rem rgba(40, 116, 166, 0.12);
+}
+
+/* FOOTER */
+
+.main-footer {
+    background: var(--primary);
+    color: var(--white);
+    padding: 25px 0;
+    margin-top: 60px;
+    text-align: center;
+}
+
+.main-footer p {
+    margin: 0;
+    color: #dce6f1;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .brand-name {
+        font-size: 20px;
+    }
+
+    .nav-link-custom {
+        margin-left: 0;
+        margin-right: 12px;
+    }
+
+    .page-heading {
+        font-size: 25px;
+    }
+
+    .custom-card {
+        padding: 18px;
+    }
+}
