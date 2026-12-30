@@ -4,6 +4,25 @@ A microservices-based Railway Ticket Booking System developed using Java and Spr
 
 ## Project Architecture
 
+## Architecture Diagram
+
+```mermaid
+flowchart TD
+    U["User / Browser"]
+
+    U --> B["Booking Service<br/>Spring Boot - Port 8081"]
+
+    B -->|"OpenFeign / REST API"| T["Train Service<br/>Spring Boot - Port 8080"]
+
+    B --> DB1[("Booking MySQL Database<br/>railway_booking_db")]
+
+    T --> DB2[("Train MySQL Database<br/>railway_booking")]
+
+    B --> S["Spring Security + JWT"]
+    B --> E["Email Notification Service"]
+```
+
+
 This project consists of two independent Spring Boot microservices:
 
 ### 1. Train Service
